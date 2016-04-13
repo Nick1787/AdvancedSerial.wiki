@@ -1,5 +1,3 @@
-# API
-
 The advanced serial API provides the method for bi-directional communication with the client and transmission of mixed-format data.
 
 This API could be implemented into other platforms as desired.
