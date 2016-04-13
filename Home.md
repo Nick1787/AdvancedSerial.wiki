@@ -12,25 +12,27 @@ An arduino library supporting advanced serial operator
 # Basic Use
 The library is built to be an extension of the basical serial port functionality.  Rather than extending the serial port library, AdvancedSerial accepts a pointer the serial port being used in its constructor. 
 
-`
-`AdvancedSerial AdvSerial(&Serial);`
-`
-`//signals
-`float sine_value = 0;
-`float cosine_value = 0;
-`
-`void setup(){
-`    //Initialize Serial port
-`    Serial.begin(9600);
-`
-`    //Add signals to Advanced Serial which will be transmitted
-`    AdvSerial.addSignal("sine",&sine_value);
-`    AdvSerial.addSignal("cosine",&cosine_value);
-`}`
+```c++
+AdvancedSerial AdvSerial(&Serial);`
 
-All the normal features part of the default serial library are then supported via the arduino **Serial** object.  Enhanced features are available via the **AdvancedSerial** object.
+//signals
+float sine_value = 0;
+float cosine_value = 0;
 
-`
+void setup(){
+    //Initialize Serial port
+    Serial.begin(9600);
+
+    //Add signals to Advanced Serial which will be transmitted
+    AdvSerial.addSignal("sine",&sine_value);
+    AdvSerial.addSignal("cosine",&cosine_value);
+}
+```
+
+All the normal features part of the default serial library are then supported via the arduino `Serial` object.  Enhanced features are available via the `AdvancedSerial` object.
+
+
+```c++
 unsigned long lastupdate = 0;
 
 void loop(){
@@ -48,4 +50,4 @@ void loop(){
   //Execute the advanced serial code
   AdvSerial.exec();
 }
-`
+```
