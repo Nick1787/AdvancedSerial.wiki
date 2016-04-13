@@ -1,9 +1,10 @@
 # Advanced Serial
 An arduino library supporting advanced serial operator
 * Transmission of binary data over serial port supporting all data types.
-* Client written in C# for interfacing with arduino and real-time plotting of data.
 * Bi-directional communication API.
-* Client featuring basic serial terminal similar to arduino ide.
+* Client written in C# for interfacing with arduino.
+   * Real-time plotting of signals.
+   * Basic serial terminal similar to arduino ide.
 
 ## Dependencies:
 * [LinkedList.h](https://github.com/ivanseidel/LinkedList) - Linked list library.
