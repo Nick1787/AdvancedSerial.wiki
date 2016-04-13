@@ -13,7 +13,10 @@ An arduino library supporting advanced serial operator
 The library is built to be an extension of the basical serial port functionality.  Rather than extending the serial port library, AdvancedSerial accepts a pointer the serial port being used in its constructor. 
 
 ```c++
-AdvancedSerial AdvSerial(&Serial);`
+#include "AdvancedSerial.h"
+
+//Instantiate a new advanced serial object
+AdvancedSerial AdvSerial(&Serial);
 
 //signals
 float sine_value = 0;
@@ -33,17 +36,18 @@ All the normal features part of the default serial library are then supported vi
 
 
 ```c++
+
 unsigned long lastupdate = 0;
 
 void loop(){
   //Update the calculated cosine and sine values;
-  sinValue = 2.0 * sin( 0.5*3.1415*((double)(millis()))/1000);
-  cosValue = cos( 0.25*3.1415*((double)(millis()))/1000);
+  sine_value = 2.0 * sin( 0.5*3.1415*((double)(millis()))/1000);
+  cosine_value = cos( 0.25*3.1415*((double)(millis()))/1000);
 
   //Print an ascii string once per second.
-  if((millis() - lastupdate) > 1000);
+  if((millis() - lastupdate) > 1000){
       lastupdate = millis();
-      Serial.print("Test current ms:);
+      Serial.print("Test current ms:");
       Serial.println(lastupdate);
   }
 
