@@ -1,4 +1,4 @@
-# ClickEncoder
+# Advanced Serial
 An arduino library supporting advanced serial operator
 * Transmission of binary data over serial port supporting all data types.
 * Client written in C# for interfacing with arduino and real-time plotting of data.
@@ -8,25 +8,25 @@ An arduino library supporting advanced serial operator
 ## Dependencies:
 * [LinkedList.h](https://github.com/ivanseidel/LinkedList) - Linked list library.
 
-See example for details.
 
 # Basic Use
 The library is built to be an extension of the basical serial port functionality.  Rather than extending the serial port library, AdvancedSerial accepts a pointer the serial port being used in its constructor. 
 
-`AdvancedSerial AdvSerial(&Serial);
-
-//signals
-float sine_value = 0;
-float cosine_value = 0;
-
-void setup(){
-    //Initialize Serial port
-    Serial.begin(9600);
-
-    //Add signals to Advanced Serial which will be transmitted
-    AdvSerial.addSignal("sine",&sine_value);
-    AdvSerial.addSignal("cosine",&cosine_value);
-}`
+`
+`AdvancedSerial AdvSerial(&Serial);`
+`
+`//signals
+`float sine_value = 0;
+`float cosine_value = 0;
+`
+`void setup(){
+`    //Initialize Serial port
+`    Serial.begin(9600);
+`
+`    //Add signals to Advanced Serial which will be transmitted
+`    AdvSerial.addSignal("sine",&sine_value);
+`    AdvSerial.addSignal("cosine",&cosine_value);
+`}`
 
 All the normal features part of the default serial library are then supported via the arduino **Serial** object.  Enhanced features are available via the **AdvancedSerial** object.
 
