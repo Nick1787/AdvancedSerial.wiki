@@ -1,7 +1,7 @@
 # Advanced Serial
 An arduino library supporting advanced serial operator
 * Transmission of binary data over serial port supporting all data types.
-* Bi-directional communication API.
+* Bi-directional communication [API](https://github.com/Nick1787/AdvancedSerial/wiki/API).
 * Client written in C# for interfacing with arduino.
    * Real-time plotting of signals.
    * Basic serial terminal similar to arduino ide.
