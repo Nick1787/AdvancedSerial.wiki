@@ -1,57 +1,62 @@
-An arduino library supporting advanced serial operator
-* Transmission of binary data over serial port supporting all data types.
-* Bi-directional communication [API](https://github.com/Nick1787/AdvancedSerial/wiki/API).
-* Client written in C# for interfacing with arduino.
-   * Real-time plotting of signals.
-   * Basic serial terminal similar to arduino ide.
+AdvancedSerial is a serial interface for arduino which supports the transmission of data and text to the client simultaneously.  This allows for diagnostic and debugging messages as well as data plotting and logging simultaneously.
 
-## Dependencies:
-* [LinkedList.h](https://github.com/ivanseidel/LinkedList) - Linked list library.
+## Dependencies: _None_
 
+# AdvancedSerial Arduino Library
+The library is built to be an extension of the basica serial port functionality.  
 
-# Basic Use
-The library is built to be an extension of the basical serial port functionality.  Rather than extending the serial port library, AdvancedSerial accepts a pointer the serial port being used in its constructor. 
+## Instantiation
+To instantiate a new AdvancedSerial object, include the AdvancedSerial library with a specified:
+* Serial object
+/ Maximum number of transmitted slots
 
 ```c++
 #include "AdvancedSerial.h"
-
-//Instantiate a new advanced serial object
-AdvancedSerial AdvSerial(&Serial);
-
-//signals
-float sine_value = 0;
-float cosine_value = 0;
+//Instantiate a new advanced serial object with 500 transmit slots
+AdvancedSerial AdvSerial(&Serial, 500);
 
 void setup(){
-    //Initialize Serial port
+    //Initialize Serial port at baud 9600
     Serial.begin(9600);
-
-    //Add signals to Advanced Serial which will be transmitted
-    AdvSerial.addSignal("sine",&sine_value);
-    AdvSerial.addSignal("cosine",&cosine_value);
 }
 ```
 
-All the normal features part of the default serial library are then supported via the arduino `Serial` object.  Enhanced features are available via the `AdvancedSerial` object.
+The Serial object is the standard object which is part of the Arduino library.  This is passed by referenced to the AdvancedSerial constructor.
 
+The maximum number of transmitted slots tells AdvancedSerial how many slots to reserve to transmit signal data. Each time a user adds a new signal (see Transmitting Data below) a slot is consumed.  Once all slots are consumed, subsequent add signal requests are ignored.
+
+## Transmitting Text
+Advanced serial is built on-top of the existing Arduino SERIAL library.  Transmitting textual data is done using the standard serial commands.
 
 ```c++
-
-unsigned long lastupdate = 0;
-
-void loop(){
-  //Update the calculated cosine and sine values;
-  sine_value = 2.0 * sin( 0.5*3.1415*((double)(millis()))/1000);
-  cosine_value = cos( 0.25*3.1415*((double)(millis()))/1000);
-
-  //Print an ascii string once per second.
-  if((millis() - lastupdate) > 1000){
-      lastupdate = millis();
-      Serial.print("Test current ms:");
-      Serial.println(lastupdate);
-  }
-
-  //Execute the advanced serial code
-  AdvSerial.exec();
+//Print a textual message once per second.
+if((millis() - lastupdate) > 1000){
+    lastupdate = millis();
+    Serial.print("Advanced Serial Test.  Current MS:");
+    Serial.println(lastupdate);
 }
 ```
+
+## Transmitting Data
+The main feature of AdvancedSerial is the ability to transmit, plot, and record data from the Arduino.
+
+Adding signals to the transmit queue is accomplished by the AdvancedSerial.addSignal()   method.  Add signal accepts two arguments:
+
+[NameString] is what to name the signal,
+[SignalReference]  is a variable passed by reference.
+Note: When instantiating AdvancedSerial, a maximum number of transmit slots is defined.  Once all transmit slots have been consumed, subsequent addSignal() calls are ignored.
+
+The transmit queue is sent when the AdvancedSerial.exec() method is called.  AdvancedSerial on records and transmits data when this method is called.  Therefore, the rate at which data is transmitted is the rate at which exec() is called.
+
+# AdvancedSerial Client
+The AdvancedSerial client is a desktop client for interfacing with arduino over the standard arduino USB connection. 
+
+Features:
+* Connecting to arduino specified by COM/BAUD
+* Transmitting to arduino with specified end-of-line (EOL) characters
+* Auto-scrolling
+* Data plotting
+* Data recording and saving to CSV
+* Ability to reset the Arduino without disconnecting/reconnecting serial connection.
+
+_Note: AdvancedSerialClient does not auto-reset the arduino when a connection is initialized.  This is intentional and a deviation from the standard arduino IDE functionality. A button is provided to reset the arduino on-demand._
