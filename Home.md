@@ -48,7 +48,7 @@ The main feature of AdvancedSerial is the ability to transmit, plot, and record 
 ```c+++
 #include<AdvancedSerial.h>
 
-//Instantiate a new Object with two transmit slows
+//Instantiate a new Object with two transmit slots
 AdvancedSerial AdvSerial(&Serial,2);   
 
 //Some global variables
@@ -83,7 +83,11 @@ Adding signals to the transmit queue is accomplished by the ```AdvancedSerial.ad
 
 _Note: When instantiating AdvancedSerial, a maximum number of transmit slots is defined.  Once all transmit slots have been consumed, subsequent ```addSignal()``` calls are ignored._
 
-The transmit queue is sent when the ```AdvancedSerial.exec()``` method is called.  AdvancedSerial on records and transmits data when this method is called.  Therefore, the rate at which data is transmitted is the rate at which ```exec()``` is called.
+The transmit queue is sent when the ```AdvancedSerial.exec()``` method is called.  AdvancedSerial transmits the values of all slots when this method is called.  Therefore, the rate at which data is transmitted is the rate at which ```exec()``` is called.
+
+###Supported Data Types###
+
+All basic data types are supported for data transmission and plotting including: byte, short, bool, float, double, int, uint, long, unsigned long.
 
 # AdvancedSerial Client
 
