@@ -45,15 +45,17 @@ if((millis() - lastupdate) > 1000){
 ## Transmitting Data
 The main feature of AdvancedSerial is the ability to transmit, plot, and record data from the Arduino.
 
-Adding signals to the transmit queue is accomplished by the AdvancedSerial.addSignal()   method.  Add signal accepts two arguments:
+Adding signals to the transmit queue is accomplished by the ```c++AdvancedSerial.addSignal()```  method.  Add signal accepts two arguments:
 
-[NameString] is what to name the signal,
-[SignalReference]  is a variable passed by reference.
-Note: When instantiating AdvancedSerial, a maximum number of transmit slots is defined.  Once all transmit slots have been consumed, subsequent addSignal() calls are ignored.
+```c++[NameString]``` is what to name the signal,
+```c++[SignalReference]```  is a variable passed by reference.
 
-The transmit queue is sent when the AdvancedSerial.exec() method is called.  AdvancedSerial on records and transmits data when this method is called.  Therefore, the rate at which data is transmitted is the rate at which exec() is called.
+_Note: When instantiating AdvancedSerial, a maximum number of transmit slots is defined.  Once all transmit slots have been consumed, subsequent ```c++ addSignal()``` calls are ignored._
+
+The transmit queue is sent when the ```c++ AdvancedSerial.exec()``` method is called.  AdvancedSerial on records and transmits data when this method is called.  Therefore, the rate at which data is transmitted is the rate at which exec() is called.
 
 # AdvancedSerial Client
+
 The AdvancedSerial client is a desktop client for interfacing with arduino over the standard arduino USB connection. 
 
 Features:
