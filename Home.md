@@ -1,9 +1,13 @@
 AdvancedSerial is a serial interface for arduino which supports the transmission of data and text to the client simultaneously.  This allows for diagnostic and debugging messages as well as data plotting and logging simultaneously.
 
-### Dependencies: ### _None_
+AdvancedSerial consists of two parts:
+  1. AdvancedSerial.h - A c++ library which extends the Arduino serial object for added functionality.
+  2. AdvancedSerial Client - A desktop application serial terminal for receiving and plotting data.
 
-# AdvancedSerial Arduino Library
-The library is built to be an extension of the basica serial port functionality.  
+### Dependencies:
+   _None_
+
+# AdvancedSerial.h
 
 ## Instantiation
 To instantiate a new AdvancedSerial object, include the AdvancedSerial library with a specified:
