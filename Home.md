@@ -10,9 +10,10 @@ AdvancedSerial consists of two parts:
 # AdvancedSerial.h
 
 ## Instantiation
+
 To instantiate a new AdvancedSerial object, include the AdvancedSerial library with a specified:
 * Serial object
-/ Maximum number of transmitted slots
+* Maximum number of transmitted slots
 
 ```c++
 #include "AdvancedSerial.h"
