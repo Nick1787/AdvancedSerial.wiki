@@ -1,1 +1,0 @@
-The advanced serial clients is written in c# and implements the 
