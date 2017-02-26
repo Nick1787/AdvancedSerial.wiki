@@ -90,7 +90,6 @@ The transmit queue is sent when the ```AdvancedSerial.exec()``` method is called
 ###Supported Data Types###
 
 All basic data types are supported for data transmission and plotting including: byte, short, bool, float, double, int, uint, long, unsigned long.
-https://github.com/Nick1787/AdvancedSerial/wiki/_new
 
 # AdvancedSerial Client
 
