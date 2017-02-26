@@ -91,9 +91,12 @@ The transmit queue is sent when the ```AdvancedSerial.exec()``` method is called
 
 All basic data types are supported for data transmission and plotting including: byte, short, bool, float, double, int, uint, long, unsigned long.
 https://github.com/Nick1787/AdvancedSerial/wiki/_new
+
 # AdvancedSerial Client
 
 The AdvancedSerial client is a desktop client for interfacing with arduino over the standard arduino USB connection. 
+
+![](https://github.com/Nick1787/AdvancedSerial/raw/master/screenshots/AdvancedSerial_MainWindow.png)
 
 Features:
 * Connecting to arduino specified by COM/BAUD
@@ -103,4 +106,41 @@ Features:
 * Data recording and saving to CSV
 * Ability to reset the Arduino without disconnecting/reconnecting serial connection.
 
+## Connecting ##
+
+To connect to arduino, launch the client and select the appropriate COM port and BAUD rate and push "Connect".
+
 _Note: AdvancedSerialClient does not auto-reset the arduino when a connection is initialized.  This is intentional and a deviation from the standard arduino IDE functionality. A button is provided to reset the arduino on-demand._
+
+## DataPlotter ##
+
+![](https://github.com/Nick1787/AdvancedSerial/raw/master/screenshots/AdvancedSerial_Plotter.png)
+
+The Data plotter allows for real-time plotting of arduino program data on a desktop computer.  The plotter has the following features:
+
+* Real-time plotting of arduino program data vs. time.
+* Auto-scaling y-axis
+* Scalable X-axis to different time intervals.
+* Multiple Instances
+* Over-plotting of multiple parameters
+* Pausing plotting
+* Displays mouse axis-coordinates on click
+
+After connecting to arduino, the data plotter can be launched from the "Tools" menu.  Each plotter instance is launched in a new window.  
+
+Signals are selected to be plotted by the list on the right hand side of the window.  As many signals as desired can be selected to over-plot data. The AdvancedSerial database has two test signals which can used to test plot and debugging.  They are "TEST_sin" and "TEST_cos". 
+
+## Data Recorder ##
+
+![](https://github.com/Nick1787/AdvancedSerial/raw/master/screenshots/AdvancedSerial_DataRecorder.png)
+
+The data recorder allows for saving of real-time data to a CSV file for post-processing.  The Data Recorder is accessed from the Tools menu.  
+
+The sample frequency in SamplesPerSecond can be varied to desired sample resolution.  Data cannot be sampled FASTER than the arduino is outputting data.  That is, the frequency which ```AdvancedSerial.exec()``` is called from the main program.  To achieve a constant sample rate, data is linearly interpolated between points.   
+
+After launching a recorder session, the user selects the desired sample frequency (defualt 20 hz), and the pushes record.  The recorder runs until the user pushes ```Stop and Save```.  
+
+All signals in the database, including "time" and the test signals are saved to the resulting CSV file. 
+
+Below is an example of an outputted data file loaded and plotted in Excel. 
+![](https://github.com/Nick1787/AdvancedSerial/raw/master/screenshots/AdvancedSerial_RecorderAndOutput.png)
