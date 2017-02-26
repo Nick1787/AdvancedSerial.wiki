@@ -13,7 +13,7 @@ AdvancedSerial consists of two parts:
 
 ## Instantiation
 
-To instantiate a new AdvancedSerial object, include the AdvancedSerial library with a specified:
+To instantiate a new AdvancedSerial object, include the AdvancedSerial library and create a new object with a specified:
 * Serial object
 * Maximum number of transmitted slots
 
