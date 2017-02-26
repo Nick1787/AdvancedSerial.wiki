@@ -47,7 +47,7 @@ if((millis() - lastupdate) > 1000){
 ## Transmitting Data
 The main feature of AdvancedSerial is the ability to transmit, plot, and record data from the Arduino. The following is the example for for adding signals and transmitting data
 
-```c+++
+```c++
 #include<AdvancedSerial.h>
 
 //Instantiate a new Object with two transmit slots
