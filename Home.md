@@ -1,5 +1,7 @@
 AdvancedSerial is a serial interface for arduino which supports the transmission of data and text to the client simultaneously.  This allows for diagnostic and debugging messages as well as data plotting and logging simultaneously.
 
+![Overview](https://github.com/Nick1787/AdvancedSerial/raw/master/screenshots/Slider_AdvancedSerial.png)
+
 AdvancedSerial consists of two parts:
   1. AdvancedSerial.h - A c++ library which extends the Arduino serial object for added functionality.
   2. AdvancedSerial Client - A desktop application serial terminal for receiving and plotting data.
@@ -88,7 +90,7 @@ The transmit queue is sent when the ```AdvancedSerial.exec()``` method is called
 ###Supported Data Types###
 
 All basic data types are supported for data transmission and plotting including: byte, short, bool, float, double, int, uint, long, unsigned long.
-
+https://github.com/Nick1787/AdvancedSerial/wiki/_new
 # AdvancedSerial Client
 
 The AdvancedSerial client is a desktop client for interfacing with arduino over the standard arduino USB connection. 
