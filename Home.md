@@ -91,6 +91,38 @@ The transmit queue is sent when the ```AdvancedSerial.exec()``` method is called
 
 All basic data types are supported for data transmission and plotting including: byte, short, bool, float, double, int, uint, long, unsigned long.
 
+## Saving Memory using PROGMEM
+
+Advanced serial arduino library supports strings which are stored in PROGMEM.  This can drastically reduce RAM usage by storing strings in FLASH (PROGMEM) rather than RAM.  This is accomplishing using the standard arduino F() macro.
+
+Full examples can be found in the EXAMPLES folder.  Comparing the ```AdvancedSerial_BasicExample``` and ```AdvancedSerial_BasicExample_PROGMEM```, the free RAM increased from **4104 bytes** to **4138 bytes** using PROGMEM.  The additional 34 bytes may not sound like much, but as the transfer queue grows, this can be a significant amount of memory savings.
+
+###Adding signals with names stored in RAM###
+The following stores the signal names in RAM
+
+```c++
+    //Add Signals - Using RAM to store the signal names
+    AdvSerial.addSignal("timsec",&timsec);
+    AdvSerial.addSignal("sine",&sine_value);
+    AdvSerial.addSignal("sine25",&sine_value_25);
+    AdvSerial.addSignal("sine45",&sine_value_45);
+    AdvSerial.addSignal("cosine",&cosine_value);
+    AdvSerial.addSignal("square",&square_value);
+```
+
+###Adding signals with names stored in RAM###
+The following stores the signal names in PROGMEM utilizing the arduino F() macro.
+
+```c++
+    //Add Signals - Using Flash Memory (PROGMEM) to store the signal names
+    AdvSerial.addSignal(F("timsec"),&timsec);
+    AdvSerial.addSignal(F("sine"),&sine_value);
+    AdvSerial.addSignal(F("sine25"),&sine_value_25);
+    AdvSerial.addSignal(F("sine45"),&sine_value_45);
+    AdvSerial.addSignal(F("cosine"),&cosine_value);
+    AdvSerial.addSignal(F("square"),&square_value);
+```
+
 # AdvancedSerial Client
 
 The AdvancedSerial client is a desktop client for interfacing with arduino over the standard arduino USB connection. 
